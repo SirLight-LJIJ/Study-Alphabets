@@ -1307,7 +1307,7 @@
         spawnConfetti(16);
         cardEl.classList.add('correct-flash');
         document.getElementById('g1-feedback').textContent = `Правильно! Це літера «${target.char}»! 🎉`;
-        soundEngine.speakTTS(`Молодець! Це ${target.phonics}!`);
+        soundEngine.playLetterVoice(target.char, `Молодець! Це ${target.phonics}`);
 
         gameState.g1Index++;
         document.getElementById('g1-score-pill').textContent = `⭐ ${gameState.g1Index} / ${gameState.g1Queue.length}`;
@@ -1325,7 +1325,6 @@
         void cardEl.offsetWidth;
         cardEl.classList.add('gentle-wiggle');
         document.getElementById('g1-feedback').textContent = `Спробуй ще раз! Шукаємо «${target.char}» 💡`;
-        soundEngine.speakTTS(`Спробуй ще раз. Де літера ${target.phonics}?`);
       }
     }
 
@@ -1412,7 +1411,7 @@
         wordLabel.innerHTML = formatHighlightedWord(target);
 
         document.getElementById('g2-feedback').textContent = `Чудово! ${target.word} — літера «${target.char}»! 🌟`;
-        soundEngine.speakTTS(`Так! ${target.word}!`);
+        soundEngine.playLetterVoice(target.char, `Так! ${target.word}!`);
 
         gameState.g2Index++;
         document.getElementById('g2-score-pill').textContent = `⭐ ${gameState.g2Index} / ${gameState.g2Queue.length}`;
@@ -1430,7 +1429,7 @@
         void cardEl.offsetWidth;
         cardEl.classList.add('gentle-wiggle');
         document.getElementById('g2-feedback').textContent = `Послухай слово ще раз: «${target.word}» 👂`;
-        soundEngine.speakTTS(`Послухай уважно: ${target.word}`);
+
       }
     }
 
